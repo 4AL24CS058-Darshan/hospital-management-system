@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark hospital-nav"><div class="container"><a class="navbar-brand fw-bold" href="#">✚ MediCare Hospital</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li><li class="nav-item"><a class="nav-link" href="#patients">Patients</a></li><li class="nav-item"><a class="nav-link" href="#reports">Reports</a></li></ul></div></div></nav>
+<header class="hero"><div class="container"><p class="eyebrow">HOSPITAL ADMINISTRATION</p><h1>Patient Care Dashboard</h1><p class="mb-0">Manage patient records, admissions and doctor assignments in one place.</p></div></header>
+<main class="container py-4" id="dashboard">
+  <div id="alertArea" aria-live="polite"></div>
+  <div class="d-flex justify-content-between align-items-center mb-3"><div><h2 class="section-title">Overview</h2><p class="text-muted mb-0">Live summary from your hospital database</p></div><button class="btn btn-outline-primary" id="refreshBtn">↻ Refresh</button></div>
+  <div class="row g-3 mb-4"><div class="col-md-4"><div class="summary-card"><span>Total Patients</span><strong id="totalPatients">—</strong><small>Registered patient records</small></div></div><div class="col-md-4"><div class="summary-card"><span>Assigned Doctors</span><strong id="totalDoctors">—</strong><small>Doctors with patient assignments</small></div></div><div class="col-md-4"><div class="summary-card"><span>Today's Admissions</span><strong id="todayAdmissions">—</strong><small>Admissions recorded today</small></div></div></div>
+  <div class="row g-4">
+    <div class="col-lg-4" id="patient-form-section"><div class="panel h-100"><div class="panel-heading"><div><h2 class="section-title" id="formTitle">Add Patient</h2><p class="text-muted mb-0">Enter patient details below</p></div></div>
+      <form id="patientForm" novalidate><input type="hidden" id="patientId">
+        <div class="mb-3"><label class="form-label" for="patientName">Patient Name</label><input class="form-control" id="patientName" maxlength="100" required></div>
+        <div class="row"><div class="col-6 mb-3"><label class="form-label" for="age">Age</label><input class="form-control" id="age" type="number" min="0" max="120" required></div><div class="col-6 mb-3"><label class="form-label" for="gender">Gender</label><select class="form-select" id="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div></div>
+        <div class="mb-3"><label class="form-label" for="admissionDate">Admission Date</label><input class="form-control" id="admissionDate" type="date" required></div>
+        <div class="mb-3"><label class="form-label" for="ailment">Ailment</label><input class="form-control" id="ailment" maxlength="255" required></div>
+        <div class="mb-3"><label class="form-label" for="assignedDoctor">Assigned Doctor</label><input class="form-control" id="assignedDoctor" maxlength="100" placeholder="e.g. Dr. Kumar" required></div>
+        <div class="d-flex gap-2"><button class="btn btn-primary flex-grow-1" type="submit" id="saveBtn">Save Patient</button><button class="btn btn-light" type="button" id="cancelEditBtn" hidden>Cancel</button></div>
+      </form></div></div>
+    <div class="col-lg-8" id="patients"><div class="panel"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><div><h2 class="section-title">Patient Records</h2><p class="text-muted mb-0">All patients currently registered</p></div><span class="record-pill" id="recordCount">0 records</span></div>
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th>ID</th><th>Patient</th><th>Age / Gender</th><th>Admission</th><th>Ailment</th><th>Doctor</th><th>Actions</th></tr></thead><tbody id="patientTable"><tr><td colspan="7" class="text-center text-muted py-4">Loading records…</td></tr></tbody></table></div>
+      <div id="loading" class="small text-muted" hidden>Loading patient records…</div></div></div>
+  </div>
+  <section class="panel mt-4" id="reports"><div class="mb-3"><h2 class="section-title">Reports & Search</h2><p class="text-muted mb-0">Filter records using the available report endpoints</p></div>
+    <div class="row g-3"><div class="col-lg-4"><div class="report-box"><h3>Admission Date</h3><label class="form-label">Start date</label><input type="date" class="form-control mb-2" id="startDate"><label class="form-label">End date</label><input type="date" class="form-control mb-3" id="endDate"><button class="btn btn-outline-primary w-100" id="admissionSearch">Search Admissions</button></div></div>
+    <div class="col-lg-4"><div class="report-box"><h3>Ailment</h3><label class="form-label" for="ailmentSearch">Ailment contains</label><input class="form-control mb-3" id="ailmentSearch" placeholder="e.g. fever"><button class="btn btn-outline-primary w-100" id="ailmentSearchBtn">Search Ailment</button></div></div>
+    <div class="col-lg-4"><div class="report-box"><h3>Assigned Doctor</h3><label class="form-label" for="doctorSearch">Doctor name</label><input class="form-control mb-3" id="doctorSearch" placeholder="e.g. Dr. Kumar"><button class="btn btn-outline-primary w-100" id="doctorSearchBtn">Search Doctor</button></div></div></div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 mb-2"><h3 class="sub-title mb-0" id="reportTitle">Doctor-wise Patient Counts</h3><button class="btn btn-sm btn-outline-secondary" id="allPatientsBtn">Show All Patients</button></div><div id="reportOutput" class="table-responsive"><p class="text-muted mb-0">Doctor count report appears here.</p></div>
+  </section>
+  <footer class="text-center text-muted py-4 small">Hospital Management System · Spring Boot REST API · MySQL</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="/js/app.js"></script>
+</body></html>
