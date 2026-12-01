@@ -89,24 +89,70 @@ Started HospitalApplication
 
 Open the dashboard:
 
-http://localhost:8081/
+**http://localhost:8081/**
 
-## 5. H2 Database Console
+## 5. Project Screenshots
+
+The following screenshots demonstrate application execution, the dashboard, patient management operations and H2 database connectivity.
+
+### 5.1 Application Execution – Eclipse Console
+
+Shows the Spring Boot application running successfully in Eclipse.
+
+![Eclipse Console](06-eclipse-console.png.png)
+
+### 5.2 Hospital Dashboard
+
+Displays the main dashboard of the Hospital Management System.
+
+![Hospital Dashboard](Hospital%20Dashboard.png)
+
+### 5.3 Add Patient
+
+Demonstrates the patient registration form.
+
+![Add Patient Form](Add%20Patient%20Form.png)
+
+### 5.4 View Patients
+
+Displays the registered patient records.
+
+![View Patients](View%20Patients.png)
+
+### 5.5 Update Patient
+
+Demonstrates updating existing patient information.
+
+![Update Patient](Update%20Patient.png)
+
+### 5.6 Delete Patient
+
+Demonstrates the patient deletion operation.
+
+![Delete Patient](Delete%20Patient.png)
+
+### 5.7 H2 Database Console
+
+Shows the H2 database console used to verify stored patient records.
+
+![H2 Database Console](H2%20Database%20Console.png)
+
+## 6. H2 Database Console
 
 Open:
 
-http://localhost:8081/h2-console
+**http://localhost:8081/h2-console**
 
 Enter the following details:
 
 | Setting | Value |
 |---|---|
-| JDBC URL | jdbc:h2:mem:hospital_db |
-| User Name | sa |
+| JDBC URL | `jdbc:h2:mem:hospital_db` |
+| User Name | `sa` |
 | Password | Leave blank |
-| Driver Class | org.h2.Driver |
+| Driver Class | `org.h2.Driver` |
 
-Click Connect.
+Click **Connect**.
 
 To view patient records, execute:
 
@@ -114,7 +160,7 @@ To view patient records, execute:
 SELECT * FROM PATIENTS;
 ```
 
-## 6. Dashboard Usage
+## 7. Dashboard Usage
 
 The dashboard provides the following operations:
 
@@ -129,7 +175,7 @@ The dashboard provides the following operations:
 
 The dashboard communicates with the Spring Boot REST API.
 
-## 7. REST API Reference
+## 8. REST API Reference
 
 Base URL:
 
@@ -138,8 +184,6 @@ Base URL:
 All JSON dates must use `YYYY-MM-DD` format.
 
 ### Add Patient – POST
-
-Endpoint:
 
 `POST /api/v1/patients`
 
@@ -200,7 +244,7 @@ Expected status: `204 No Content`
 
 `GET /api/v1/patients/reports/doctor-counts`
 
-## 8. Sample Patient Records
+## 9. Sample Patient Records
 
 The following sample records can be added through the dashboard.
 
@@ -218,7 +262,7 @@ To verify the records in H2 Console:
 SELECT * FROM PATIENTS;
 ```
 
-## 9. Layered Architecture
+## 10. Layered Architecture
 
 The project follows a layered architecture:
 
@@ -231,7 +275,28 @@ The project follows a layered architecture:
 - `exception/` – Exception handling and error responses.
 - `static/` – HTML dashboard, CSS and JavaScript.
 
-## 10. Troubleshooting
+### Application Request Flow
+
+```text
+User / Browser Dashboard
+          |
+          v
+   PatientController
+          |
+          v
+    PatientService
+          |
+          v
+  PatientServiceImpl
+          |
+          v
+  PatientRepository
+          |
+          v
+      H2 Database
+```
+
+## 11. Troubleshooting
 
 | Problem | Solution |
 |---|---|
@@ -245,7 +310,7 @@ The project follows a layered architecture:
 | Dashboard not loading | Check that `index.html` is inside `src/main/resources/static`. |
 | Records disappear after restart | This is expected with the in-memory H2 database. |
 
-## 11. Build and Verification
+## 12. Build and Verification
 
 In Eclipse:
 
@@ -258,7 +323,7 @@ In Eclipse:
 7. Verify database records through H2 Console.
 8. Test the REST API using the browser.
 
-## 12. Technologies Used
+## 13. Technologies Used
 
 - Java 17
 - Spring Boot 3.3.5
@@ -271,6 +336,8 @@ In Eclipse:
 - Bootstrap 5
 - JavaScript
 - REST API
+
+---
 
 **Project Title:** Hospital Management System REST API
 
