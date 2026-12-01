@@ -1,200 +1,283 @@
 # Hospital Management System – Spring Boot REST API
 
-A complete layered Java 17 / Spring Boot 3 / Spring Data JPA / MySQL application with a Bootstrap 5 and Vanilla JavaScript dashboard. The browser dashboard calls the REST API using `fetch()`; Postman is not required for normal CRUD/report testing.
+A complete layered Java 17 / Spring Boot 3.3.5 / Spring Data JPA / H2 application with a Bootstrap 5 and Vanilla JavaScript dashboard. The browser dashboard communicates with the REST API using `fetch()`. Postman is not required for normal CRUD and report testing.
 
 ## 1. Requirements
 
 Install the following software:
 
-1. **JDK 17** (not only a JRE). Verify in Command Prompt/terminal: `java -version` and `javac -version`.
-2. **Eclipse IDE for Enterprise Java and Web Developers** (a recent release supporting Java 17 and Maven).
-3. **MySQL Server 8.x** and MySQL Workbench (Workbench is optional but helpful).
-4. Internet access for the first Maven dependency download and Bootstrap/Google Fonts CDN assets.
+1. **JDK 17**
+2. **Eclipse IDE for Enterprise Java and Web Developers**
+3. **Maven** (or Eclipse's integrated Maven support).
+4. Internet access for Maven dependencies and Bootstrap CDN assets.
 
 ### Configure JDK 17 in Eclipse
 
-- Install a JDK 17 distribution and note its installation directory.
-- In Eclipse open **Window → Preferences → Java → Installed JREs → Add → Standard VM**.
-- Browse to the JDK 17 directory (for example, `C:\Program Files\Java\jdk-17`) and finish.
-- Select it as the default JRE. Under **Java → Compiler**, select compliance level **17**.
+- Open Window → Preferences → Java → Installed JREs.
+- Click Add → Standard VM.
+- Browse to your JDK 17 installation directory.
+- Select JDK 17 as the default.
+- Under Java → Compiler, select compliance level 17.
 
-## 2. Create the MySQL database
+## 2. Database Configuration – H2
 
-1. Start the MySQL 8 server.
-2. Open MySQL Workbench and connect to your local server, or use the MySQL command-line client.
-3. Open and execute `database/hospital_db.sql`. It creates `hospital_db`, creates the `Patients` table and inserts five sample rows.
-4. Confirm that `SELECT * FROM hospital_db.Patients;` returns the sample records.
+This project uses the H2 in-memory database instead of MySQL.
 
-The application uses MySQL persistence. It does not use H2 or an in-memory Java list. Hibernate `ddl-auto=update` updates the mapped table structure at startup; the SQL script is supplied for database creation and sample data.
+No MySQL Server or MySQL Workbench installation is required.
 
-## 3. Set your MySQL password
+Open:
 
-Open `src/main/resources/application.properties` and change:
+`src/main/resources/application.properties`
+
+Configure it as follows:
 
 ```properties
-spring.datasource.username=root
-spring.datasource.password=YOUR_PASSWORD
+spring.application.name=hospital-management-system
+
+server.port=8081
+
+# H2 Database Configuration
+spring.datasource.url=jdbc:h2:mem:hospital_db
+spring.datasource.driver-class-name=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+# JPA Configuration
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# H2 Console
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
 ```
 
-Replace `YOUR_PASSWORD` with the password configured for your local MySQL `root` account. If your root account has no password, use `spring.datasource.password=`. Do not include angle brackets or quotation marks. The default URL is `jdbc:mysql://localhost:3306/hospital_db` with connection options. If MySQL uses a different port, change `3306` to that port.
+The database is created automatically when the Spring Boot application starts.
 
-## 4. Import the project into Eclipse
+Hibernate automatically creates the `Patients` table using the JPA entity configuration.
 
-1. Extract `hospital-management-system-eclipse.zip` to a normal writable folder.
+**Important:** H2 is configured as an in-memory database. Patient records are lost when the application restarts.
+
+## 3. Import the Project into Eclipse
+
+1. Extract `hospital-management-system-eclipse.zip`.
 2. Open Eclipse and choose a workspace.
-3. Select **File → Import… → Maven → Existing Maven Projects → Next**.
-4. For **Root Directory**, browse to the extracted `hospital-management-system` folder (the folder containing `pom.xml`).
-5. Ensure the `pom.xml` project is selected and click **Finish**.
-6. If prompted, allow Eclipse/Maven to download dependencies. Wait for the initial build to finish.
-7. If dependencies do not resolve, right-click the project → **Maven → Update Project…**, select the project, enable **Force Update of Snapshots/Releases**, and click **OK**.
-8. Confirm **Project → Properties → Java Compiler** uses 17 and **Java Build Path → Libraries** points to a JDK 17 installation.
+3. Select File → Import.
+4. Choose Maven → Existing Maven Projects.
+5. Click Next.
+6. Browse to the extracted `hospital-management-system` folder containing `pom.xml`.
+7. Select the project and click Finish.
+8. Wait for Maven to download dependencies.
+9. If necessary, right-click the project → Maven → Update Project.
+10. Verify that the project uses JDK 17.
 
-## 5. Run the application
+## 4. Run the Application
 
-1. Ensure MySQL Server is running and the `hospital_db` database exists.
-2. Check the username/password in `application.properties`.
-3. In Package Explorer expand `src/main/java` → `com.example.hospital`.
-4. Right-click `HospitalApplication.java` → **Run As → Java Application** (or Spring Boot App if Spring Tools is installed).
-5. Wait for the console message indicating that Tomcat started on port 8080 and the application started.
-6. Open **http://localhost:8080/** in Chrome, Firefox, or Edge. The dashboard is served from `src/main/resources/static/index.html`.
+1. Open Eclipse.
+2. Expand `src/main/java`.
+3. Open `com.example.hospital`.
+4. Right-click `HospitalApplication.java`.
+5. Select Run As → Java Application.
+6. Wait for the successful startup message.
 
-If port 8080 is already in use, stop the other application or change `server.port=8080` to another free port and use that port in the browser.
+Expected console message:
 
-## 6. Dashboard usage
+```text
+Tomcat started on port 8081 (http)
+Started HospitalApplication
+```
 
-- **Add:** complete all fields and click **Save Patient**. The UI sends `POST /api/v1/patients`.
-- **Read:** patient records load from MySQL automatically. Click **Refresh** to reload them.
-- **Update:** click **Edit** in a row, change the form values, and click **Update Patient**.
-- **Delete:** click **Delete** and confirm the browser prompt.
-- **Admission report:** choose both dates and click **Search Admissions**.
-- **Ailment report:** enter a term such as `fever` and click **Search Ailment**. Matching is case-insensitive and partial.
-- **Doctor report:** enter the exact assigned doctor name (case-insensitive) and click **Search Doctor**.
-- **Doctor counts:** the report section initially displays the number of patients assigned to each doctor.
+Open the dashboard:
 
-The HTML form also performs browser-side required/range checks. The backend independently validates all submitted fields; backend validation is authoritative.
+http://localhost:8081/
 
-## 7. REST API reference and examples
+## 5. H2 Database Console
 
-Base URL: `http://localhost:8080/api/v1/patients`
+Open:
 
-All JSON request dates must use `YYYY-MM-DD`.
+http://localhost:8081/h2-console
 
-### Add patient – POST `/api/v1/patients` (201 Created)
+Enter the following details:
 
-Request:
+| Setting | Value |
+|---|---|
+| JDBC URL | jdbc:h2:mem:hospital_db |
+| User Name | sa |
+| Password | Leave blank |
+| Driver Class | org.h2.Driver |
+
+Click Connect.
+
+To view patient records, execute:
+
+```sql
+SELECT * FROM PATIENTS;
+```
+
+## 6. Dashboard Usage
+
+The dashboard provides the following operations:
+
+- **Add Patient:** Enter patient details and click Save Patient.
+- **View Patients:** Display all registered patients.
+- **Update Patient:** Select Edit, modify details and save.
+- **Delete Patient:** Select Delete and confirm.
+- **Admission Report:** Search patients between two admission dates.
+- **Ailment Report:** Search patients by ailment.
+- **Doctor Report:** Search patients by assigned doctor.
+- **Doctor Counts:** Display the number of patients assigned to each doctor.
+
+The dashboard communicates with the Spring Boot REST API.
+
+## 7. REST API Reference
+
+Base URL:
+
+`http://localhost:8081/api/v1/patients`
+
+All JSON dates must use `YYYY-MM-DD` format.
+
+### Add Patient – POST
+
+Endpoint:
+
+`POST /api/v1/patients`
+
+Example request:
 
 ```json
 {
   "patientName": "Kavya Rao",
   "age": 30,
   "gender": "Female",
-  "admissionDate": "2026-11-29",
+  "admissionDate": "2026-12-01",
   "ailment": "Seasonal Fever",
   "assignedDoctor": "Dr. Kumar"
 }
 ```
 
-Example response (the generated ID depends on your database):
+Expected status: `201 Created`
 
-```json
-{
-  "patientId": 6,
-  "patientName": "Kavya Rao",
-  "age": 30,
-  "gender": "Female",
-  "admissionDate": "2026-11-29",
-  "ailment": "Seasonal Fever",
-  "assignedDoctor": "Dr. Kumar"
-}
+### Display All Patients – GET
+
+`GET /api/v1/patients`
+
+Expected status: `200 OK`
+
+### Get Patient by ID – GET
+
+`GET /api/v1/patients/1`
+
+Expected status: `200 OK`
+
+### Update Patient – PUT
+
+`PUT /api/v1/patients/1`
+
+Send the complete patient JSON object.
+
+Expected status: `200 OK`
+
+### Delete Patient – DELETE
+
+`DELETE /api/v1/patients/1`
+
+Expected status: `204 No Content`
+
+### Admission Report
+
+`GET /api/v1/patients/reports/admissions?start=2026-11-20&end=2026-12-01`
+
+### Ailment Report
+
+`GET /api/v1/patients/reports/ailment?ailment=fever`
+
+### Doctor Report
+
+`GET /api/v1/patients/reports/doctor?doctor=Dr.%20Kumar`
+
+### Doctor Counts
+
+`GET /api/v1/patients/reports/doctor-counts`
+
+## 8. Sample Patient Records
+
+The following sample records can be added through the dashboard.
+
+| Patient Name | Age | Gender | Ailment | Doctor |
+|---|---:|---|---|---|
+| Rahul Sharma | 35 | Male | Fever | Dr. Kumar |
+| Priya Patel | 28 | Female | Diabetes | Dr. Mehta |
+| Amit Kumar | 45 | Male | Blood Pressure | Dr. Rajesh |
+| Sneha Reddy | 32 | Female | Migraine | Dr. Anjali |
+| Arjun Kumar | 25 | Male | Viral Infection | Dr. Rajesh |
+
+To verify the records in H2 Console:
+
+```sql
+SELECT * FROM PATIENTS;
 ```
 
-### Display all – GET `/api/v1/patients` (200 OK)
+## 9. Layered Architecture
 
-Returns a JSON array of patient objects in the same shape as the example above. An empty table returns `[]`.
+The project follows a layered architecture:
 
-### Get by ID – GET `/api/v1/patients/1` (200 OK)
+- `entity/Patient.java` – JPA entity and database mapping.
+- `dto/PatientDTO.java` – Request and response data transfer object.
+- `repository/PatientRepository.java` – Database operations using Spring Data JPA.
+- `service/PatientService.java` – Service interface.
+- `service/PatientServiceImpl.java` – Business logic and DTO mapping.
+- `controller/PatientController.java` – REST API endpoints.
+- `exception/` – Exception handling and error responses.
+- `static/` – HTML dashboard, CSS and JavaScript.
 
-Returns one patient JSON object. A missing ID returns 404, for example:
-
-```json
-{"timestamp":"2026-11-29T10:30:00","status":404,"error":"Not Found","message":"Patient not found with ID: 9999"}
-```
-
-### Update – PUT `/api/v1/patients/1` (200 OK)
-
-Send the complete patient object (same fields as POST; `patientId` is not required). Returns the updated patient object. A missing ID returns 404.
-
-### Delete – DELETE `/api/v1/patients/1` (204 No Content)
-
-Deletes the patient and returns an empty response body. A missing ID returns 404.
-
-### Admission report – GET `/api/v1/patients/reports/admissions?start=2026-11-20&end=2026-11-29` (200 OK)
-
-Returns a JSON array of patients whose admission date is between the inclusive start and end dates. If start is after end, returns 400.
-
-### Ailment report – GET `/api/v1/patients/reports/ailment?ailment=fever` (200 OK)
-
-Returns patients whose ailment contains the supplied text, case-insensitively. No matches returns `[]`.
-
-### Doctor report – GET `/api/v1/patients/reports/doctor?doctor=Dr.%20Kumar` (200 OK)
-
-Returns patients assigned to the exact doctor name, case-insensitively. No matches returns `[]`.
-
-### Doctor counts – GET `/api/v1/patients/reports/doctor-counts` (200 OK)
-
-Example response with the included seed data:
-
-```json
-{
-  "Dr. Kumar": 2,
-  "Dr. Mehta": 2,
-  "Dr. Rao": 1
-}
-```
-
-### Validation example – POST with age 125 (400 Bad Request)
-
-```json
-{
-  "timestamp": "2026-11-29T10:30:00",
-  "status": 400,
-  "error": "Bad Request",
-  "message": "Validation failed",
-  "errors": { "age": "Age must be between 0 and 120" }
-}
-```
-
-A blank name, gender, ailment or doctor also returns HTTP 400 with a field-specific message. A malformed date or missing required JSON property is rejected with HTTP 400.
-
-## 8. Layer architecture
-
-- `entity/Patient.java`: JPA entity and exact MySQL column mapping.
-- `dto/PatientDTO.java`: request/response object and Bean Validation constraints.
-- `repository/PatientRepository.java`: Spring Data JPA persistence and the three requested derived queries.
-- `service/PatientService.java` and `PatientServiceImpl.java`: application/business operations and DTO mapping.
-- `controller/PatientController.java`: REST routes and HTTP status codes.
-- `exception/`: 400/404/500 JSON error responses.
-- `static/`: Bootstrap dashboard, stylesheet and fetch-based JavaScript.
-
-The specification asks for doctor or medical-department counts. The provided database schema has an `AssignedDoctor` column but no department column, so the implemented grouping is by assigned doctor. To group by department, add a department field/relationship to the schema and DTO/entity first.
-
-## 9. Troubleshooting
+## 10. Troubleshooting
 
 | Problem | Solution |
 |---|---|
-| `Access denied for user 'root'` | Correct the password in `application.properties`; verify the MySQL account and privileges. |
-| `Communications link failure` | Start MySQL Server and verify host/port (normally 3306). |
-| `Unknown database 'hospital_db'` | Run `database/hospital_db.sql`; alternatively the JDBC URL has `createDatabaseIfNotExist=true` if the account can create databases. |
-| `Public Key Retrieval is not allowed` | Keep `allowPublicKeyRetrieval=true` in the JDBC URL, or configure a secure MySQL account/connection. |
-| `Port 8080 was already in use` | Stop the process using port 8080 or change `server.port`. |
-| Maven dependencies remain red | Check internet access, then run **Maven → Update Project**. Verify Maven is configured in Eclipse. |
-| `Unsupported class file/JDK version` | Set Eclipse installed JRE and project compiler compliance to JDK 17. |
-| Dashboard loads but API reports network errors | Check the Eclipse console for startup/database errors and use the same host/port as the app. |
-| Dashboard styles do not load | Bootstrap is loaded from a CDN; check internet access. Local `css/style.css` is packaged in the app. |
-| Sample rows appear twice | The SQL seed insert is intended to be run once. If rerun, remove existing rows first or use a fresh database. |
+| Port 8081 already in use | Stop the other application or change the server port. |
+| H2 Console not opening | Check `spring.h2.console.enabled=true`. |
+| Database connection error | Verify JDBC URL and H2 dependency. |
+| Table not created | Check JPA entity annotations and Hibernate configuration. |
+| HTTP 404 | Verify the REST API URL includes `/api/v1/patients`. |
+| HTTP 500 | Check the Eclipse Console for the actual exception. |
+| Maven dependencies missing | Right-click project → Maven → Update Project. |
+| Dashboard not loading | Check that `index.html` is inside `src/main/resources/static`. |
+| Records disappear after restart | This is expected with the in-memory H2 database. |
 
-## 10. Build and verification
+## 11. Build and Verification
 
-From the project directory, run `mvn clean test` (or in Eclipse right-click project → **Run As → Maven test**). This project includes the Spring Boot test dependency but no database-dependent automated integration test. A successful Maven build verifies compilation and packaging; runtime CRUD/report behavior should be verified with the dashboard against your local MySQL server.
+In Eclipse:
 
-**Build note:** This project was generated as a complete source project. The environment used to prepare this ZIP did not have Maven installed, so a Maven compile/test was not run here. Do not treat the ZIP creation as a successful compile or live MySQL test.
+1. Right-click the project.
+2. Select Run As → Maven test.
+3. Wait for the build to complete.
+4. Run `HospitalApplication.java`.
+5. Open the dashboard at `http://localhost:8081/`.
+6. Test Add, View, Update and Delete operations.
+7. Verify database records through H2 Console.
+8. Test the REST API using the browser.
+
+## 12. Technologies Used
+
+- Java 17
+- Spring Boot 3.3.5
+- Spring Data JPA
+- Hibernate ORM
+- H2 Database
+- Maven
+- HTML5
+- CSS3
+- Bootstrap 5
+- JavaScript
+- REST API
+
+**Project Title:** Hospital Management System REST API
+
+**Database:** H2 In-Memory Database
+
+**IDE:** Eclipse IDE
+
+**Server:** Embedded Apache Tomcat
+
+**API Port:** 8081
