@@ -1,35 +1,75 @@
 # Hospital Management System – Spring Boot REST API
 
-A complete layered Java 17 / Spring Boot 3.3.5 / Spring Data JPA / H2 application with a Bootstrap 5 and Vanilla JavaScript dashboard. The browser dashboard communicates with the REST API using `fetch()`. Postman is not required for normal CRUD and report testing.
+A Hospital Management System developed using Java 17, Spring Boot 3.3.5, Spring Data JPA, H2 Database, HTML5, CSS3, Bootstrap 5 and JavaScript.
 
-## 1. Requirements
+The application provides patient management operations such as adding, viewing, updating and deleting patient records. It also provides REST API endpoints and reports for managing hospital patient information.
 
-Install the following software:
+## 1. Project Overview
+
+The Hospital Management System is a web-based application developed using Spring Boot and REST API.
+
+### Main Features
+
+- Add new patient records.
+- View all registered patients.
+- Search patients by ID.
+- Update existing patient information.
+- Delete patient records.
+- Generate admission reports.
+- Search patients by ailment.
+- Search patients by assigned doctor.
+- Display doctor-wise patient counts.
+- Store patient information using an H2 database.
+- Access patient information through REST API endpoints.
+
+## 2. Technologies Used
+
+| Technology | Description |
+|---|---|
+| Java 17 | Programming language |
+| Spring Boot 3.3.5 | Backend framework |
+| Spring Data JPA | Database interaction |
+| Hibernate | ORM framework |
+| H2 Database | In-memory database |
+| Maven | Project and dependency management |
+| HTML5 | Frontend structure |
+| CSS3 | Frontend styling |
+| Bootstrap 5 | Responsive user interface |
+| JavaScript | Frontend functionality |
+| REST API | Client-server communication |
+| Eclipse IDE | Development environment |
+
+## 3. Requirements
+
+Install the following software before running the project:
 
 1. JDK 17
 2. Eclipse IDE for Enterprise Java and Web Developers
-3. Maven (or Eclipse's integrated Maven support)
-4. Internet access for Maven dependencies and Bootstrap CDN assets
+3. Maven
+4. Internet connection for downloading Maven dependencies
 
 ### Configure JDK 17 in Eclipse
 
-- Open Window → Preferences → Java → Installed JREs.
-- Click Add → Standard VM.
-- Browse to your JDK 17 installation directory.
-- Select JDK 17 as the default.
-- Under Java → Compiler, select compliance level 17.
+1. Open Eclipse IDE.
+2. Select Window → Preferences.
+3. Open Java → Installed JREs.
+4. Click Add.
+5. Select Standard VM.
+6. Browse to the JDK 17 installation directory.
+7. Select JDK 17.
+8. Click Apply and Close.
 
-## 2. Database Configuration – H2
+## 4. Database Configuration – H2
 
 This project uses the H2 in-memory database instead of MySQL.
 
-No MySQL Server or MySQL Workbench installation is required.
+MySQL installation is not required.
 
 Open:
 
 `src/main/resources/application.properties`
 
-Configure it as follows:
+Use the following configuration:
 
 ```properties
 spring.application.name=hospital-management-system
@@ -47,153 +87,144 @@ spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
 
-# H2 Console
+# H2 Console Configuration
 spring.h2.console.enabled=true
 spring.h2.console.path=/h2-console
 ```
 
-The database is created automatically when the Spring Boot application starts.
+### H2 Database Details
 
-Hibernate automatically creates the `Patients` table using the JPA entity configuration.
+| Configuration | Value |
+|---|---|
+| Database | H2 |
+| Database Name | hospital_db |
+| JDBC URL | `jdbc:h2:mem:hospital_db` |
+| Username | `sa` |
+| Password | Blank |
+| Port | 8081 |
+| Console Path | `/h2-console` |
 
-**Important:** H2 is configured as an in-memory database. Patient records are lost when the application restarts.
+The database and patient table are created automatically when the application starts.
 
-## 3. Import the Project into Eclipse
+**Note:** H2 is configured as an in-memory database. Patient records are lost when the application is restarted.
 
-1. Extract `hospital-management-system-eclipse.zip`.
-2. Open Eclipse and choose a workspace.
+## 5. Import the Project into Eclipse
+
+Follow these steps to import the project:
+
+1. Extract the project ZIP file.
+2. Open Eclipse IDE.
 3. Select File → Import.
-4. Choose Maven → Existing Maven Projects.
+4. Select Maven → Existing Maven Projects.
 5. Click Next.
-6. Browse to the extracted `hospital-management-system` folder containing `pom.xml`.
-7. Select the project and click Finish.
-8. Wait for Maven to download dependencies.
-9. If necessary, right-click the project → Maven → Update Project.
-10. Verify that the project uses JDK 17.
+6. Browse to the extracted project folder containing `pom.xml`.
+7. Select the project.
+8. Click Finish.
+9. Wait for Maven dependencies to download.
+10. Right-click the project.
+11. Select Maven → Update Project if required.
 
-## 4. Run the Application
+## 6. Run the Application
 
-1. Open Eclipse.
-2. Expand `src/main/java`.
-3. Open `com.example.hospital`.
-4. Right-click `HospitalApplication.java`.
-5. Select Run As → Java Application.
-6. Wait for the successful startup message.
+1. Expand the project in Eclipse.
+2. Open `src/main/java`.
+3. Navigate to the package `com.example.hospital`.
+4. Open `HospitalApplication.java`.
+5. Right-click the file.
+6. Select Run As → Java Application.
+7. Wait for the application to start successfully.
 
-Expected console message:
+### Expected Console Output
 
 ```text
 Tomcat started on port 8081 (http)
 Started HospitalApplication
 ```
 
-Open the dashboard:
+### Application URLs
 
-[http://localhost:8081/](http://localhost:8081/)
+| Application | URL |
+|---|---|
+| Hospital Dashboard | http://localhost:8081/ |
+| H2 Database Console | http://localhost:8081/h2-console |
+| Patient REST API | http://localhost:8081/api/v1/patients |
 
-## 5. Project Screenshots
+## 7. Project Screenshots
 
-The following screenshots demonstrate application execution, the dashboard, patient management operations, REST API responses and H2 database connectivity.
+The following screenshots demonstrate the execution of the application, dashboard, patient management operations, REST API and H2 database connectivity.
 
-### 5.1 Application Execution – Eclipse Console
-
-Shows the updated Spring Boot application running successfully in Eclipse IDE.
+### 7.1 Application Execution – Eclipse Console
 
 ![Application Execution – Eclipse Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
 
-### 5.2 Hospital Dashboard
-
-Displays the main dashboard of the Hospital Management System.
+### 7.2 Hospital Dashboard
 
 ![Hospital Dashboard](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Hospital%20Dashboard.png)
 
-### 5.3 Add Patient
-
-Demonstrates the patient registration form.
+### 7.3 Add Patient
 
 ![Add Patient Form](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Add%20Patient%20Form.png)
 
-### 5.4 View Patients
-
-Displays the registered patient records.
+### 7.4 View Patients
 
 ![View Patients](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/View%20Patients.png)
 
-### 5.5 Update Patient
-
-Demonstrates updating existing patient information.
+### 7.5 Update Patient
 
 ![Update Patient](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Update%20Patient.png)
 
-### 5.6 Delete Patient
-
-Demonstrates the patient deletion operation.
+### 7.6 Delete Patient
 
 ![Delete Patient](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Delete%20Patient.png)
 
-### 5.7 H2 Database Console
-
-Shows the H2 database console used to verify stored patient records.
+### 7.7 H2 Database Console
 
 ![H2 Database Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/H2%20Database%20Console.png)
 
-### 5.8 REST API Output
-
-Demonstrates the updated REST API responses generated by the Spring Boot application.
+### 7.8 REST API Output
 
 ![REST API Output](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/REST%20API%20Output%20%282%29.png)
 
-## 6. H2 Database Console
+## 8. H2 Database Console
 
-Open:
+Open the H2 Console in your browser:
 
-[http://localhost:8081/h2-console](http://localhost:8081/h2-console)
+http://localhost:8081/h2-console
 
-Enter the following details:
+Enter the following connection details:
 
 | Setting | Value |
 |---|---|
+| Driver Class | `org.h2.Driver` |
 | JDBC URL | `jdbc:h2:mem:hospital_db` |
 | User Name | `sa` |
 | Password | Leave blank |
-| Driver Class | `org.h2.Driver` |
 
 Click **Connect**.
 
-To view patient records, execute:
+### View Patient Records
+
+Execute the following SQL query:
 
 ```sql
 SELECT * FROM PATIENTS;
 ```
 
-## 7. Dashboard Usage
+This displays the patient records stored in the H2 database.
 
-The dashboard provides the following operations:
-
-- **Add Patient:** Enter patient details and click Save Patient.
-- **View Patients:** Display all registered patients.
-- **Update Patient:** Select Edit, modify details and save.
-- **Delete Patient:** Select Delete and confirm.
-- **Admission Report:** Search patients between two admission dates.
-- **Ailment Report:** Search patients by ailment.
-- **Doctor Report:** Search patients by assigned doctor.
-- **Doctor Counts:** Display the number of patients assigned to each doctor.
-
-The dashboard communicates with the Spring Boot REST API.
-
-## 8. REST API Reference
+## 9. REST API Endpoints
 
 Base URL:
 
 `http://localhost:8081/api/v1/patients`
 
-All JSON dates must use `YYYY-MM-DD` format.
+### 9.1 Add Patient – POST
 
-### Add Patient – POST
+Endpoint:
 
 `POST /api/v1/patients`
 
-Example request:
+Example JSON request:
 
 ```json
 {
@@ -206,55 +237,82 @@ Example request:
 }
 ```
 
-Expected status: `201 Created`
+Expected response status: `201 Created`
 
-### Display All Patients – GET
+### 9.2 View All Patients – GET
+
+Endpoint:
 
 `GET /api/v1/patients`
 
-Expected status: `200 OK`
+Expected response status: `200 OK`
 
-### Get Patient by ID – GET
+### 9.3 Get Patient by ID – GET
+
+Endpoint:
 
 `GET /api/v1/patients/1`
 
-Expected status: `200 OK`
+Expected response status: `200 OK`
 
-### Update Patient – PUT
+### 9.4 Update Patient – PUT
+
+Endpoint:
 
 `PUT /api/v1/patients/1`
 
-Send the complete patient JSON object.
+Example JSON request:
 
-Expected status: `200 OK`
+```json
+{
+  "patientName": "Kavya Rao",
+  "age": 31,
+  "gender": "Female",
+  "admissionDate": "2026-12-01",
+  "ailment": "Viral Fever",
+  "assignedDoctor": "Dr. Mehta"
+}
+```
 
-### Delete Patient – DELETE
+Expected response status: `200 OK`
+
+### 9.5 Delete Patient – DELETE
+
+Endpoint:
 
 `DELETE /api/v1/patients/1`
 
-Expected status: `204 No Content`
+Expected response status: `204 No Content`
 
-### Admission Report
+### 9.6 Admission Report
+
+Endpoint:
 
 `GET /api/v1/patients/reports/admissions?start=2026-11-20&end=2026-12-01`
 
-### Ailment Report
+### 9.7 Search by Ailment
+
+Endpoint:
 
 `GET /api/v1/patients/reports/ailment?ailment=fever`
 
-### Doctor Report
+### 9.8 Search by Doctor
+
+Endpoint:
 
 `GET /api/v1/patients/reports/doctor?doctor=Dr.%20Kumar`
 
-### Doctor Counts
+### 9.9 Doctor-wise Patient Counts
+
+Endpoint:
 
 `GET /api/v1/patients/reports/doctor-counts`
 
-## 9. Sample Patient Records
+## 10. Sample Patient Records
 
-The following sample records can be added through the dashboard.
+The following sample records can be added through the application dashboard.
 
-| Patient Name | Age | Gender | Ailment | Doctor |
+| Patient Name | Age | Gender | Ailment | Assigned Doctor |
 |---|---:|---|---|---|
 | Rahul Sharma | 35 | Male | Fever | Dr. Kumar |
 | Priya Patel | 28 | Female | Diabetes | Dr. Mehta |
@@ -262,95 +320,140 @@ The following sample records can be added through the dashboard.
 | Sneha Reddy | 32 | Female | Migraine | Dr. Anjali |
 | Arjun Kumar | 25 | Male | Viral Infection | Dr. Rajesh |
 
-To verify the records in H2 Console:
+To verify the inserted records, execute:
 
 ```sql
 SELECT * FROM PATIENTS;
 ```
 
-## 10. Layered Architecture
+## 11. Project Structure
 
-The project follows a layered architecture:
-
-- `entity/Patient.java` – JPA entity and database mapping.
-- `dto/PatientDTO.java` – Request and response data transfer object.
-- `repository/PatientRepository.java` – Database operations using Spring Data JPA.
-- `service/PatientService.java` – Service interface.
-- `service/PatientServiceImpl.java` – Business logic and DTO mapping.
-- `controller/PatientController.java` – REST API endpoints.
-- `exception/` – Exception handling and error responses.
-- `static/` – HTML dashboard, CSS and JavaScript.
-
-### Application Request Flow
+The application follows a layered architecture.
 
 ```text
-User / Browser Dashboard
-          |
-          v
-     PatientController
-          |
-          v
-      PatientService
-          |
-          v
-    PatientServiceImpl
-          |
-          v
-    PatientRepository
-          |
-          v
-        H2 Database
+hospital-management-system
+│
+├── src/main/java
+│   └── com/example/hospital
+│       │
+│       ├── HospitalApplication.java
+│       │
+│       ├── controller
+│       │   └── PatientController.java
+│       │
+│       ├── entity
+│       │   └── Patient.java
+│       │
+│       ├── dto
+│       │   └── PatientDTO.java
+│       │
+│       ├── repository
+│       │   └── PatientRepository.java
+│       │
+│       ├── service
+│       │   ├── PatientService.java
+│       │   └── PatientServiceImpl.java
+│       │
+│       └── exception
+│
+├── src/main/resources
+│   ├── application.properties
+│   │
+│   └── static
+│       ├── index.html
+│       ├── style.css
+│       └── app.js
+│
+└── pom.xml
 ```
 
-## 11. Troubleshooting
+### Layered Architecture Description
+
+- **Entity Layer:** Defines the Patient entity and database mapping.
+- **DTO Layer:** Transfers patient data between the client and backend.
+- **Repository Layer:** Performs database operations using Spring Data JPA.
+- **Service Layer:** Handles application business logic.
+- **Controller Layer:** Provides REST API endpoints.
+- **Exception Layer:** Handles application errors.
+- **Static Resources:** Contains the frontend HTML, CSS and JavaScript files.
+
+### Application Flow
+
+```text
+       User / Browser
+             |
+             v
+      HTML / CSS / JS
+             |
+             v
+      PatientController
+             |
+             v
+       PatientService
+             |
+             v
+     PatientServiceImpl
+             |
+             v
+     PatientRepository
+             |
+             v
+         H2 Database
+```
+
+## 12. Troubleshooting
 
 | Problem | Solution |
 |---|---|
-| Port 8081 already in use | Stop the other application or change the server port. |
-| H2 Console not opening | Check `spring.h2.console.enabled=true`. |
-| Database connection error | Verify JDBC URL and H2 dependency. |
-| Table not created | Check JPA entity annotations and Hibernate configuration. |
-| HTTP 404 | Verify the REST API URL includes `/api/v1/patients`. |
-| HTTP 500 | Check the Eclipse Console for the actual exception. |
-| Maven dependencies missing | Right-click project → Maven → Update Project. |
-| Dashboard not loading | Check that `index.html` is inside `src/main/resources/static`. |
-| Records disappear after restart | This is expected with the in-memory H2 database. |
+| Port 8081 already in use | Stop the other application using port 8081 or change the port. |
+| H2 Console not opening | Check whether H2 Console is enabled in application.properties. |
+| Database connection error | Verify the JDBC URL, username and H2 dependency. |
+| Patient table not created | Check the Patient entity and JPA configuration. |
+| HTTP 404 error | Verify the REST API endpoint URL. |
+| HTTP 500 error | Check the Eclipse Console for the exception details. |
+| Maven dependencies missing | Right-click the project and select Maven → Update Project. |
+| Dashboard not loading | Verify that index.html is inside `src/main/resources/static`. |
+| Patient records disappear after restart | This is expected because the database is in-memory. |
 
-## 12. Build and Verification
+## 13. Build and Run
 
-In Eclipse:
+To build the project:
 
-1. Right-click the project.
-2. Select Run As → Maven test.
-3. Wait for the build to complete.
-4. Run `HospitalApplication.java`.
-5. Open the dashboard at `http://localhost:8081/`.
-6. Test Add, View, Update and Delete operations.
-7. Verify database records through H2 Console.
-8. Test the REST API using the browser.
+1. Open the project in Eclipse.
+2. Right-click the project.
+3. Select Run As → Maven test.
+4. Wait for the build to finish.
+5. Run `HospitalApplication.java`.
+6. Open the dashboard in your browser.
 
-## 13. Technologies Used
+### Verify Application Operations
 
-- Java 17
-- Spring Boot 3.3.5
-- Spring Data JPA
-- Hibernate ORM
-- H2 Database
-- Maven
-- HTML5
-- CSS3
-- Bootstrap 5
-- JavaScript
-- REST API
+1. Add a patient through the dashboard.
+2. View the registered patient records.
+3. Update an existing patient.
+4. Delete a patient record.
+5. Verify the records in H2 Console.
+6. Test the REST API endpoints.
+7. Check the report operations.
 
 ---
 
-**Project Title:** Hospital Management System REST API
+## Project Information
+
+**Project Name:** Hospital Management System
+
+**Backend:** Java 17 and Spring Boot 3.3.5
 
 **Database:** H2 In-Memory Database
+
+**Frontend:** HTML5, CSS3, Bootstrap 5 and JavaScript
+
+**Architecture:** Layered Architecture
+
+**API:** Spring Boot REST API
 
 **IDE:** Eclipse IDE
 
 **Server:** Embedded Apache Tomcat
 
-**API Port:** 8081
+**Port:** 8081
