@@ -155,35 +155,35 @@ The following screenshots demonstrate the execution of the application, dashboar
 
 ### 7.1 Application Execution – Eclipse Console
 
-![Application Execution – Eclipse Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
+![Application Execution – Eclipse Console](Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
 
 ### 7.2 Hospital Dashboard
 
-![Hospital Dashboard](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Hospital%20Dashboard.png)
+![Hospital Dashboard](Hospital%20Dashboard.png)
 
-### 7.3 Add Patient
+### 7.3 Add Patient Form
 
-![Add Patient Form](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Add%20Patient%20Form.png)
+![Add Patient Form](Add%20Patient%20Form.png)
 
 ### 7.4 View Patients
 
-![View Patients](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/View%20Patients.png)
+![View Patients](View%20Patients.png)
 
 ### 7.5 Update Patient
 
-![Update Patient](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Update%20Patient.png)
+![Update Patient](Update%20Patient.png)
 
-### 7.6 Delete Patient
+### 7.6 Delete Patient Records
 
-![Delete Patient](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Delete%20Patient.png)
+![Delete Patient Records](Delete%20Patient%20Records.png)
 
 ### 7.7 H2 Database Console
 
-![H2 Database Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/H2%20Database%20Console.png)
+![H2 Database Console](H2%20Database%20Console.png)
 
 ### 7.8 REST API Output
 
-![REST API Output](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/REST%20API%20Output%20%282%29.png)
+![REST API Output](REST%20API%20Output%20%282%29.png)
 
 ## 8. H2 Database Console
 
@@ -383,22 +383,22 @@ hospital-management-system
        User / Browser
              |
              v
-      HTML / CSS / JS
+       HTML / CSS / JS
              |
              v
-      PatientController
+       PatientController
              |
              v
-       PatientService
+        PatientService
              |
              v
-     PatientServiceImpl
+      PatientServiceImpl
              |
              v
-     PatientRepository
+      PatientRepository
              |
              v
-         H2 Database
+          H2 Database
 ```
 
 ## 12. Troubleshooting
