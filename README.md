@@ -1,3 +1,4 @@
+
 # Hospital Management System – Spring Boot REST API
 
 A Hospital Management System developed using Java 17, Spring Boot 3.3.5, Spring Data JPA, H2 Database, HTML5, CSS3, Bootstrap 5 and JavaScript.
@@ -73,7 +74,6 @@ Use the following configuration:
 
 ```properties
 spring.application.name=hospital-management-system
-
 server.port=8081
 
 # H2 Database Configuration
@@ -155,35 +155,35 @@ The following screenshots demonstrate the execution of the application, dashboar
 
 ### 7.1 Application Execution – Eclipse Console
 
-![Application Execution – Eclipse Console](Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
+![Application Execution – Eclipse Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
 
 ### 7.2 Hospital Dashboard
 
-![Hospital Dashboard](Hospital%20Dashboard.png)
+![Hospital Dashboard](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Hospital%20Dashboard.png)
 
 ### 7.3 Add Patient Form
 
-![Add Patient Form](Add%20Patient%20Form.png)
+![Add Patient Form](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Add%20Patient%20Form.png)
 
 ### 7.4 View Patients
 
-![View Patients](View%20Patients.png)
+![View Patients](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/View%20Patients.png)
 
 ### 7.5 Update Patient
 
-![Update Patient](Update%20Patient.png)
+![Update Patient](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Update%20Patient.png)
 
 ### 7.6 Delete Patient Records
 
-![Delete Patient Records](Delete%20Patient%20Records.png)
+![Delete Patient Records](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Delete%20Patient%20Records.png)
 
 ### 7.7 H2 Database Console
 
-![H2 Database Console](H2%20Database%20Console.png)
+![H2 Database Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/H2%20Database%20Console.png)
 
 ### 7.8 REST API Output
 
-![REST API Output](REST%20API%20Output%20%282%29.png)
+![REST API Output](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/REST%20API%20Output%20%282%29.png)
 
 ## 8. H2 Database Console
 
