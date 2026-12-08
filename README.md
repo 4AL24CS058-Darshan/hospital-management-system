@@ -1,13 +1,12 @@
-
 # Hospital Management System – Spring Boot REST API
 
-A Hospital Management System developed using Java 17, Spring Boot 3.3.5, Spring Data JPA, H2 Database, HTML5, CSS3, Bootstrap 5 and JavaScript.
+A web-based Hospital Management System developed using Java 17, Spring Boot 3.3.5, Spring Data JPA, Hibernate, H2 Database, HTML5, CSS3, Bootstrap 5 and JavaScript.
 
-The application provides patient management operations such as adding, viewing, updating and deleting patient records. It also provides REST API endpoints and reports for managing hospital patient information.
+The application provides patient management operations such as adding, viewing, updating and deleting patient records. It also provides REST API endpoints, patient search functionality and reports for managing hospital information.
 
 ## 1. Project Overview
 
-The Hospital Management System is a web-based application developed using Spring Boot and REST API.
+The Hospital Management System is a web-based application developed using Spring Boot and REST API with a responsive frontend.
 
 ### Main Features
 
@@ -20,6 +19,8 @@ The Hospital Management System is a web-based application developed using Spring
 - Search patients by ailment.
 - Search patients by assigned doctor.
 - Display doctor-wise patient counts.
+- Display dashboard statistics.
+- Validate patient information using JavaScript.
 - Store patient information using an H2 database.
 - Access patient information through REST API endpoints.
 
@@ -39,8 +40,9 @@ The Hospital Management System is a web-based application developed using Spring
 | JavaScript | Frontend functionality |
 | REST API | Client-server communication |
 | Eclipse IDE | Development environment |
+| Apache Tomcat | Embedded web server |
 
-## 3. Requirements
+## 3. System Requirements
 
 Install the following software before running the project:
 
@@ -74,6 +76,7 @@ Use the following configuration:
 
 ```properties
 spring.application.name=hospital-management-system
+
 server.port=8081
 
 # H2 Database Configuration
@@ -137,7 +140,11 @@ Follow these steps to import the project:
 ### Expected Console Output
 
 ```text
+:: Spring Boot :: (v3.3.5)
+
 Tomcat started on port 8081 (http)
+H2 console available at '/h2-console'
+
 Started HospitalApplication
 ```
 
@@ -155,35 +162,35 @@ The following screenshots demonstrate the execution of the application, dashboar
 
 ### 7.1 Application Execution – Eclipse Console
 
-![Application Execution – Eclipse Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
+![Application Execution – Eclipse Console](Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
 
 ### 7.2 Hospital Dashboard
 
-![Hospital Dashboard](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Hospital%20Dashboard.png)
+![Hospital Dashboard](Hospital%20Dashboard.png)
 
 ### 7.3 Add Patient Form
 
-![Add Patient Form](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Add%20Patient%20Form.png)
+![Add Patient Form](Add%20Patient%20Form%20%282%29.png)
 
 ### 7.4 View Patients
 
-![View Patients](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/View%20Patients.png)
+![View Patients](View%20Patients.png)
 
 ### 7.5 Update Patient
 
-![Update Patient](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Update%20Patient.png)
+![Update Patient](Update%20Patient%20%282%29.png)
 
 ### 7.6 Delete Patient Records
 
-![Delete Patient Records](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/Delete%20Patient%20Records.png)
+![Delete Patient Records](Delete%20Patient%20Records.png)
 
 ### 7.7 H2 Database Console
 
-![H2 Database Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/H2%20Database%20Console.png)
+![H2 Database Console](H2%20Database%20Console.png)
 
 ### 7.8 REST API Output
 
-![REST API Output](https://github.com/4AL24CS058-Darshan/hospital-management-system/raw/main/REST%20API%20Output%20%282%29.png)
+![REST API Output](REST%20API%20Output%20%282%29.png)
 
 ## 8. H2 Database Console
 
@@ -200,7 +207,7 @@ Enter the following connection details:
 | User Name | `sa` |
 | Password | Leave blank |
 
-Click **Connect**.
+Click Connect.
 
 ### View Patient Records
 
@@ -220,9 +227,7 @@ Base URL:
 
 ### 9.1 Add Patient – POST
 
-Endpoint:
-
-`POST /api/v1/patients`
+**Endpoint:** `POST /api/v1/patients`
 
 Example JSON request:
 
@@ -241,25 +246,19 @@ Expected response status: `201 Created`
 
 ### 9.2 View All Patients – GET
 
-Endpoint:
-
-`GET /api/v1/patients`
+**Endpoint:** `GET /api/v1/patients`
 
 Expected response status: `200 OK`
 
 ### 9.3 Get Patient by ID – GET
 
-Endpoint:
+**Endpoint:** `GET /api/v1/patients/1`
 
-`GET /api/v1/patients/1`
-
-Expected response status: `200 OK`
+Expected response status: `200 OK` when the patient exists.
 
 ### 9.4 Update Patient – PUT
 
-Endpoint:
-
-`PUT /api/v1/patients/1`
+**Endpoint:** `PUT /api/v1/patients/1`
 
 Example JSON request:
 
@@ -278,47 +277,53 @@ Expected response status: `200 OK`
 
 ### 9.5 Delete Patient – DELETE
 
-Endpoint:
-
-`DELETE /api/v1/patients/1`
+**Endpoint:** `DELETE /api/v1/patients/1`
 
 Expected response status: `204 No Content`
 
 ### 9.6 Admission Report
 
-Endpoint:
+**Endpoint:**
 
 `GET /api/v1/patients/reports/admissions?start=2026-11-20&end=2026-12-01`
 
+Displays patients admitted within the specified date range.
+
 ### 9.7 Search by Ailment
 
-Endpoint:
+**Endpoint:**
 
 `GET /api/v1/patients/reports/ailment?ailment=fever`
 
+Searches patients by ailment.
+
 ### 9.8 Search by Doctor
 
-Endpoint:
+**Endpoint:**
 
 `GET /api/v1/patients/reports/doctor?doctor=Dr.%20Kumar`
 
+Searches patients by assigned doctor.
+
 ### 9.9 Doctor-wise Patient Counts
 
-Endpoint:
+**Endpoint:**
 
 `GET /api/v1/patients/reports/doctor-counts`
+
+Displays the number of patients assigned to each doctor.
 
 ## 10. Sample Patient Records
 
 The following sample records can be added through the application dashboard.
 
-| Patient Name | Age | Gender | Ailment | Assigned Doctor |
-|---|---:|---|---|---|
-| Rahul Sharma | 35 | Male | Fever | Dr. Kumar |
-| Priya Patel | 28 | Female | Diabetes | Dr. Mehta |
-| Amit Kumar | 45 | Male | Blood Pressure | Dr. Rajesh |
-| Sneha Reddy | 32 | Female | Migraine | Dr. Anjali |
-| Arjun Kumar | 25 | Male | Viral Infection | Dr. Rajesh |
+| Patient Name | Age | Gender | Admission Date | Ailment | Assigned Doctor |
+|---|---:|---|---|---|---|
+| Rahul Sharma | 35 | Male | 2026-12-01 | Fever | Dr. Kumar |
+| Priya Patel | 28 | Female | 2026-12-02 | Diabetes | Dr. Mehta |
+| Amit Kumar | 45 | Male | 2026-12-03 | Blood Pressure | Dr. Rajesh |
+| Sneha Reddy | 32 | Female | 2026-12-04 | Migraine | Dr. Anjali |
+| Arjun Kumar | 25 | Male | 2026-12-05 | Viral Infection | Dr. Rajesh |
 
 To verify the inserted records, execute:
 
@@ -361,8 +366,10 @@ hospital-management-system
 │   │
 │   └── static
 │       ├── index.html
-│       ├── style.css
-│       └── app.js
+│       ├── css
+│       │   └── style.css
+│       └── js
+│           └── app.js
 │
 └── pom.xml
 ```
@@ -370,7 +377,7 @@ hospital-management-system
 ### Layered Architecture Description
 
 - **Entity Layer:** Defines the Patient entity and database mapping.
-- **DTO Layer:** Transfers patient data between the client and backend.
+- **DTO Layer:** Transfers patient data between the frontend and backend.
 - **Repository Layer:** Performs database operations using Spring Data JPA.
 - **Service Layer:** Handles application business logic.
 - **Controller Layer:** Provides REST API endpoints.
@@ -410,9 +417,9 @@ hospital-management-system
 | Database connection error | Verify the JDBC URL, username and H2 dependency. |
 | Patient table not created | Check the Patient entity and JPA configuration. |
 | HTTP 404 error | Verify the REST API endpoint URL. |
-| HTTP 500 error | Check the Eclipse Console for the exception details. |
+| HTTP 500 error | Check the Eclipse Console for exception details. |
 | Maven dependencies missing | Right-click the project and select Maven → Update Project. |
-| Dashboard not loading | Verify that index.html is inside `src/main/resources/static`. |
+| Dashboard not loading | Verify that index.html is inside src/main/resources/static. |
 | Patient records disappear after restart | This is expected because the database is in-memory. |
 
 ## 13. Build and Run
@@ -440,20 +447,14 @@ To build the project:
 
 ## Project Information
 
-**Project Name:** Hospital Management System
-
-**Backend:** Java 17 and Spring Boot 3.3.5
-
-**Database:** H2 In-Memory Database
-
-**Frontend:** HTML5, CSS3, Bootstrap 5 and JavaScript
-
-**Architecture:** Layered Architecture
-
-**API:** Spring Boot REST API
-
-**IDE:** Eclipse IDE
-
-**Server:** Embedded Apache Tomcat
-
-**Port:** 8081
+| Item | Details |
+|---|---|
+| Project Name | Hospital Management System |
+| Backend | Java 17 and Spring Boot 3.3.5 |
+| Database | H2 In-Memory Database |
+| Frontend | HTML5, CSS3, Bootstrap 5 and JavaScript |
+| Architecture | Layered Architecture |
+| API | Spring Boot REST API |
+| IDE | Eclipse IDE |
+| Server | Embedded Apache Tomcat |
+| Port | 8081 |
