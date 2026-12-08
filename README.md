@@ -35,7 +35,9 @@ The Hospital Management System is deployed on the Railway cloud platform.
 
 https://hospital-management-system-production-565ed0d6.up.railway.app/
 
-Open the link above to access the deployed Hospital Management System.
+**GitHub Repository:**
+
+https://github.com/4AL24CS058-Darshan/hospital-management-system
 
 ### Deployed Application URLs
 
@@ -43,7 +45,7 @@ Open the link above to access the deployed Hospital Management System.
 |---|---|
 | Hospital Dashboard | https://hospital-management-system-production-565ed0d6.up.railway.app/ |
 | Patient REST API | https://hospital-management-system-production-565ed0d6.up.railway.app/api/v1/patients |
-| H2 Database Console | `/h2-console` (for testing; public access should be disabled after testing) |
+| H2 Database Console | `/h2-console` (only when enabled for testing) |
 
 ### Deployment Platform
 
@@ -66,10 +68,6 @@ Open the link above to access the deployed Hospital Management System.
 - Patient records entered locally in Eclipse are separate from Railway patient records.
 - Patient records may be lost when the Railway application restarts or redeploys because the database is in-memory.
 - The deployed application should use the latest committed version of the GitHub repository.
-
-**GitHub Repository:**
-
-https://github.com/4AL24CS058-Darshan/hospital-management-system
 
 ## 3. Technologies Used
 
@@ -119,7 +117,9 @@ Open:
 
 `src/main/resources/application.properties`
 
-Use the following configuration for local development:
+### Local Development Configuration
+
+Use the following configuration for running the application in Eclipse:
 
 ```properties
 spring.application.name=hospital-management-system
@@ -143,7 +143,9 @@ spring.h2.console.enabled=true
 spring.h2.console.path=/h2-console
 ```
 
-For Railway deployment, configure the server port to use Railway's assigned port:
+### Railway Deployment Configuration
+
+For Railway, configure the server to use the port provided by Railway:
 
 ```properties
 server.port=${PORT:8081}
@@ -230,37 +232,37 @@ The following screenshots demonstrate the execution of the application, dashboar
 
 ### 8.1 Application Execution – Eclipse Console
 
-[Application Execution – Eclipse Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
+![Application Execution – Eclipse Console](https://raw.githubusercontent.com/4AL24CS058-Darshan/hospital-management-system/main/Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
 
 ### 8.2 Hospital Dashboard
 
-[Hospital Dashboard](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/Hospital%20Dashboard.png)
+![Hospital Dashboard](https://raw.githubusercontent.com/4AL24CS058-Darshan/hospital-management-system/main/Hospital%20Dashboard.png)
 
 ### 8.3 Add Patient Form
 
-[Add Patient Form](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/Add%20Patient%20Form%20%282%29.png)
+![Add Patient Form](https://raw.githubusercontent.com/4AL24CS058-Darshan/hospital-management-system/main/Add%20Patient%20Form%20%282%29.png)
 
 ### 8.4 View Patients
 
-[View Patients](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/View%20Patients.png)
+![View Patients](https://raw.githubusercontent.com/4AL24CS058-Darshan/hospital-management-system/main/View%20Patients.png)
 
 ### 8.5 Update Patient
 
-[Update Patient](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/Update%20Patient%20%282%29.png)
+![Update Patient](https://raw.githubusercontent.com/4AL24CS058-Darshan/hospital-management-system/main/Update%20Patient%20%282%29.png)
 
 ### 8.6 Delete Patient Records
 
-[Delete Patient Records](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/Delete%20Patient%20Records.png)
+![Delete Patient Records](https://raw.githubusercontent.com/4AL24CS058-Darshan/hospital-management-system/main/Delete%20Patient%20Records.png)
 
 ### 8.7 H2 Database Console
 
-[H2 Database Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/H2%20Database%20Console.png)
+![H2 Database Console](https://raw.githubusercontent.com/4AL24CS058-Darshan/hospital-management-system/main/H2%20Database%20Console.png)
 
 ### 8.8 REST API Output
 
-[REST API Output](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/REST%20API%20Output%20%282%29.png)
+![REST API Output](https://raw.githubusercontent.com/4AL24CS058-Darshan/hospital-management-system/main/REST%20API%20Output%20%282%29.png)
 
-**Note:** Screenshot links work only when the corresponding image files are uploaded to the repository with exactly matching filenames.
+**Note:** All screenshot files must be uploaded to the `main` branch of the GitHub repository. Their filenames must match the image URLs exactly, including spaces, brackets and capitalization.
 
 ## 9. H2 Database Console
 
@@ -302,11 +304,11 @@ VALUES
 
 ### Base URL
 
-Local:
+**Local:**
 
 `http://localhost:8081/api/v1/patients`
 
-Railway:
+**Railway:**
 
 `https://hospital-management-system-production-565ed0d6.up.railway.app/api/v1/patients`
 
