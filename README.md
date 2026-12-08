@@ -6,7 +6,7 @@ The application provides patient management operations such as adding, viewing, 
 
 ## 1. Project Overview
 
-The Hospital Management System is a web-based application developed using Spring Boot and REST API with a responsive frontend.
+The Hospital Management System is a web-based application developed using Spring Boot REST API with a responsive frontend.
 
 ### Main Features
 
@@ -23,8 +23,55 @@ The Hospital Management System is a web-based application developed using Spring
 - Validate patient information using JavaScript.
 - Store patient information using an H2 database.
 - Access patient information through REST API endpoints.
+- Responsive user interface using Bootstrap 5.
 
-## 2. Technologies Used
+## 2. Live Deployment – Railway
+
+The Hospital Management System is deployed on the Railway cloud platform.
+
+### Live Application
+
+**Application URL:**
+
+https://hospital-management-system-production-565ed0d6.up.railway.app/
+
+Open the link above to access the deployed Hospital Management System.
+
+### Deployed Application URLs
+
+| Function | URL |
+|---|---|
+| Hospital Dashboard | https://hospital-management-system-production-565ed0d6.up.railway.app/ |
+| Patient REST API | https://hospital-management-system-production-565ed0d6.up.railway.app/api/v1/patients |
+| H2 Database Console | `/h2-console` (for testing; public access should be disabled after testing) |
+
+### Deployment Platform
+
+| Component | Technology |
+|---|---|
+| Cloud Platform | Railway |
+| Source Code | GitHub |
+| Backend | Spring Boot 3.3.5 |
+| Programming Language | Java |
+| Database | H2 In-Memory Database |
+| Build Tool | Maven |
+| Web Server | Embedded Apache Tomcat |
+
+### Deployment Details
+
+- The application is deployed using the GitHub repository.
+- Railway builds and runs the Spring Boot application.
+- Railway provides the application port through the `PORT` environment variable.
+- The application uses an H2 in-memory database.
+- Patient records entered locally in Eclipse are separate from Railway patient records.
+- Patient records may be lost when the Railway application restarts or redeploys because the database is in-memory.
+- The deployed application should use the latest committed version of the GitHub repository.
+
+**GitHub Repository:**
+
+https://github.com/4AL24CS058-Darshan/hospital-management-system
+
+## 3. Technologies Used
 
 | Technology | Description |
 |---|---|
@@ -42,7 +89,7 @@ The Hospital Management System is a web-based application developed using Spring
 | Eclipse IDE | Development environment |
 | Apache Tomcat | Embedded web server |
 
-## 3. System Requirements
+## 4. System Requirements
 
 Install the following software before running the project:
 
@@ -62,7 +109,7 @@ Install the following software before running the project:
 7. Select JDK 17.
 8. Click Apply and Close.
 
-## 4. Database Configuration – H2
+## 5. Database Configuration – H2
 
 This project uses the H2 in-memory database instead of MySQL.
 
@@ -72,11 +119,12 @@ Open:
 
 `src/main/resources/application.properties`
 
-Use the following configuration:
+Use the following configuration for local development:
 
 ```properties
 spring.application.name=hospital-management-system
 
+# Local application port
 server.port=8081
 
 # H2 Database Configuration
@@ -95,6 +143,15 @@ spring.h2.console.enabled=true
 spring.h2.console.path=/h2-console
 ```
 
+For Railway deployment, configure the server port to use Railway's assigned port:
+
+```properties
+server.port=${PORT:8081}
+server.address=0.0.0.0
+```
+
+Use the Railway-compatible port configuration in the deployed version.
+
 ### H2 Database Details
 
 | Configuration | Value |
@@ -104,14 +161,16 @@ spring.h2.console.path=/h2-console
 | JDBC URL | `jdbc:h2:mem:hospital_db` |
 | Username | `sa` |
 | Password | Blank |
-| Port | 8081 |
+| Local Port | 8081 |
 | Console Path | `/h2-console` |
 
 The database and patient table are created automatically when the application starts.
 
-**Note:** H2 is configured as an in-memory database. Patient records are lost when the application is restarted.
+**Note:** H2 is configured as an in-memory database. Patient records are lost when the application restarts. Local H2 and Railway H2 are separate databases.
 
-## 5. Import the Project into Eclipse
+For production use, a persistent database such as PostgreSQL is recommended. The H2 console should not be exposed publicly in a production deployment.
+
+## 6. Import the Project into Eclipse
 
 Follow these steps to import the project:
 
@@ -127,7 +186,7 @@ Follow these steps to import the project:
 10. Right-click the project.
 11. Select Maven → Update Project if required.
 
-## 6. Run the Application
+## 7. Run the Application
 
 1. Expand the project in Eclipse.
 2. Open `src/main/java`.
@@ -142,13 +201,22 @@ Follow these steps to import the project:
 ```text
 :: Spring Boot :: (v3.3.5)
 
+Tomcat initialized with port 8081 (http)
+
+HikariPool-1 - Starting...
+HikariPool-1 - Start completed.
+
+H2 console available at '/h2-console'.
+
+Initialized JPA EntityManagerFactory
+
 Tomcat started on port 8081 (http)
-H2 console available at '/h2-console'
+with context path '/'
 
 Started HospitalApplication
 ```
 
-### Application URLs
+### Local Application URLs
 
 | Application | URL |
 |---|---|
@@ -156,45 +224,47 @@ Started HospitalApplication
 | H2 Database Console | http://localhost:8081/h2-console |
 | Patient REST API | http://localhost:8081/api/v1/patients |
 
-## 7. Project Screenshots
+## 8. Project Screenshots
 
 The following screenshots demonstrate the execution of the application, dashboard, patient management operations, REST API and H2 database connectivity.
 
-### 7.1 Application Execution – Eclipse Console
+### 8.1 Application Execution – Eclipse Console
 
-![Application Execution – Eclipse Console](Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
+[Application Execution – Eclipse Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/Application%20Execution%20%E2%80%93%20Eclipse%20Console.png)
 
-### 7.2 Hospital Dashboard
+### 8.2 Hospital Dashboard
 
-![Hospital Dashboard](Hospital%20Dashboard.png)
+[Hospital Dashboard](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/Hospital%20Dashboard.png)
 
-### 7.3 Add Patient Form
+### 8.3 Add Patient Form
 
-![Add Patient Form](Add%20Patient%20Form%20%282%29.png)
+[Add Patient Form](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/Add%20Patient%20Form%20%282%29.png)
 
-### 7.4 View Patients
+### 8.4 View Patients
 
-![View Patients](View%20Patients.png)
+[View Patients](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/View%20Patients.png)
 
-### 7.5 Update Patient
+### 8.5 Update Patient
 
-![Update Patient](Update%20Patient%20%282%29.png)
+[Update Patient](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/Update%20Patient%20%282%29.png)
 
-### 7.6 Delete Patient Records
+### 8.6 Delete Patient Records
 
-![Delete Patient Records](Delete%20Patient%20Records.png)
+[Delete Patient Records](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/Delete%20Patient%20Records.png)
 
-### 7.7 H2 Database Console
+### 8.7 H2 Database Console
 
-![H2 Database Console](H2%20Database%20Console.png)
+[H2 Database Console](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/H2%20Database%20Console.png)
 
-### 7.8 REST API Output
+### 8.8 REST API Output
 
-![REST API Output](REST%20API%20Output%20%282%29.png)
+[REST API Output](https://github.com/4AL24CS058-Darshan/hospital-management-system/blob/main/REST%20API%20Output%20%282%29.png)
 
-## 8. H2 Database Console
+**Note:** Screenshot links work only when the corresponding image files are uploaded to the repository with exactly matching filenames.
 
-Open the H2 Console in your browser:
+## 9. H2 Database Console
+
+Open the H2 Console in your local browser:
 
 http://localhost:8081/h2-console
 
@@ -219,15 +289,32 @@ SELECT * FROM PATIENTS;
 
 This displays the patient records stored in the H2 database.
 
-## 9. REST API Endpoints
+### Insert Sample Patient Record
 
-Base URL:
+```sql
+INSERT INTO PATIENTS
+(PATIENT_NAME, AGE, GENDER, ADMISSION_DATE, AILMENT, ASSIGNED_DOCTOR)
+VALUES
+('Rahul Sharma', 25, 'Male', '2026-12-08', 'Fever', 'Dr. Rajesh');
+```
+
+## 10. REST API Endpoints
+
+### Base URL
+
+Local:
 
 `http://localhost:8081/api/v1/patients`
 
-### 9.1 Add Patient – POST
+Railway:
 
-**Endpoint:** `POST /api/v1/patients`
+`https://hospital-management-system-production-565ed0d6.up.railway.app/api/v1/patients`
+
+### 10.1 Add Patient – POST
+
+**Endpoint:**
+
+`POST /api/v1/patients`
 
 Example JSON request:
 
@@ -244,21 +331,27 @@ Example JSON request:
 
 Expected response status: `201 Created`
 
-### 9.2 View All Patients – GET
+### 10.2 View All Patients – GET
 
-**Endpoint:** `GET /api/v1/patients`
+**Endpoint:**
+
+`GET /api/v1/patients`
 
 Expected response status: `200 OK`
 
-### 9.3 Get Patient by ID – GET
+### 10.3 Get Patient by ID – GET
 
-**Endpoint:** `GET /api/v1/patients/1`
+**Endpoint:**
+
+`GET /api/v1/patients/1`
 
 Expected response status: `200 OK` when the patient exists.
 
-### 9.4 Update Patient – PUT
+### 10.4 Update Patient – PUT
 
-**Endpoint:** `PUT /api/v1/patients/1`
+**Endpoint:**
+
+`PUT /api/v1/patients/1`
 
 Example JSON request:
 
@@ -275,13 +368,15 @@ Example JSON request:
 
 Expected response status: `200 OK`
 
-### 9.5 Delete Patient – DELETE
+### 10.5 Delete Patient – DELETE
 
-**Endpoint:** `DELETE /api/v1/patients/1`
+**Endpoint:**
+
+`DELETE /api/v1/patients/1`
 
 Expected response status: `204 No Content`
 
-### 9.6 Admission Report
+### 10.6 Admission Report
 
 **Endpoint:**
 
@@ -289,7 +384,7 @@ Expected response status: `204 No Content`
 
 Displays patients admitted within the specified date range.
 
-### 9.7 Search by Ailment
+### 10.7 Search by Ailment
 
 **Endpoint:**
 
@@ -297,7 +392,7 @@ Displays patients admitted within the specified date range.
 
 Searches patients by ailment.
 
-### 9.8 Search by Doctor
+### 10.8 Search by Doctor
 
 **Endpoint:**
 
@@ -305,7 +400,7 @@ Searches patients by ailment.
 
 Searches patients by assigned doctor.
 
-### 9.9 Doctor-wise Patient Counts
+### 10.9 Doctor-wise Patient Counts
 
 **Endpoint:**
 
@@ -313,7 +408,7 @@ Searches patients by assigned doctor.
 
 Displays the number of patients assigned to each doctor.
 
-## 10. Sample Patient Records
+## 11. Sample Patient Records
 
 The following sample records can be added through the application dashboard.
 
@@ -331,7 +426,7 @@ To verify the inserted records, execute:
 SELECT * FROM PATIENTS;
 ```
 
-## 11. Project Structure
+## 12. Project Structure
 
 The application follows a layered architecture.
 
@@ -408,21 +503,23 @@ hospital-management-system
           H2 Database
 ```
 
-## 12. Troubleshooting
+## 13. Troubleshooting
 
 | Problem | Solution |
 |---|---|
-| Port 8081 already in use | Stop the other application using port 8081 or change the port. |
+| Port 8081 already in use | Stop the other application using port 8081 or change the local port. |
 | H2 Console not opening | Check whether H2 Console is enabled in application.properties. |
 | Database connection error | Verify the JDBC URL, username and H2 dependency. |
 | Patient table not created | Check the Patient entity and JPA configuration. |
 | HTTP 404 error | Verify the REST API endpoint URL. |
-| HTTP 500 error | Check the Eclipse Console for exception details. |
+| HTTP 500 error | Check the Eclipse or Railway logs for exception details. |
 | Maven dependencies missing | Right-click the project and select Maven → Update Project. |
 | Dashboard not loading | Verify that index.html is inside src/main/resources/static. |
 | Patient records disappear after restart | This is expected because the database is in-memory. |
+| Railway displays an older version | Check the connected GitHub repository, branch and latest deployment commit. |
+| Railway deployment fails | Check Railway build and deployment logs. |
 
-## 13. Build and Run
+## 14. Build and Run
 
 To build the project:
 
@@ -443,6 +540,15 @@ To build the project:
 6. Test the REST API endpoints.
 7. Check the report operations.
 
+### Verify Railway Deployment
+
+1. Open the Railway public application URL.
+2. Check whether the dashboard loads.
+3. Add a test patient.
+4. Verify the patient appears in the records table.
+5. Test Edit and Delete operations.
+6. Check the deployed REST API.
+
 ---
 
 ## Project Information
@@ -457,4 +563,10 @@ To build the project:
 | API | Spring Boot REST API |
 | IDE | Eclipse IDE |
 | Server | Embedded Apache Tomcat |
-| Port | 8081 |
+| Local Port | 8081 |
+| Cloud Platform | Railway |
+| Source Code | GitHub |
+
+---
+
+**Developed as an academic mini-project.**
